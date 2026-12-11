@@ -28,9 +28,9 @@ In Desktop Mode, open Konsole and run:
 
 ```bash
 cd ~
-curl -LO https://raw.githubusercontent.com/julianosantosdev/xone-steamos/main/xone-steamos.sh
-chmod +x xone-steamos.sh
-./xone-steamos.sh
+curl -LO https://raw.githubusercontent.com/julianosantosdev/Xone-LedController-SteamOS/main/xone-xboxled-steamos.sh
+chmod +x xone-xboxled-steamos.sh
+./xone-xboxled-steamos.sh
 ```
 
 Keep the script in your home folder. Your home folder survives SteamOS updates; system folders such as `/usr/local/bin` do not.
@@ -41,11 +41,11 @@ When the script finishes, unplug and replug the dongle and pair the controller.
 
 | Command | What it does |
 | --- | --- |
-| `./xone-steamos.sh` | Installs the driver and firmware, then asks whether to set the LED brightness |
-| `./xone-steamos.sh 2` | Installs and sets the LED brightness to 2, without asking |
-| `./xone-steamos.sh --install-service` | Enables the automatic reinstall on every boot |
-| `./xone-steamos.sh --remove-service` | Disables the automatic reinstall |
-| `./xone-steamos.sh --auto` | Mode used by the service (no prompts); you normally don't run it yourself |
+| `./xone-xboxled-steamos.sh` | Installs the driver and firmware, then asks whether to set the LED brightness |
+| `./xone-xboxled-steamos.sh 2` | Installs and sets the LED brightness to 2, without asking |
+| `./xone-xboxled-steamos.sh --install-service` | Enables the automatic reinstall on every boot |
+| `./xone-xboxled-steamos.sh --remove-service` | Disables the automatic reinstall |
+| `./xone-xboxled-steamos.sh --auto` | Mode used by the service (no prompts); you normally don't run it yourself |
 
 ### LED brightness
 
@@ -54,7 +54,7 @@ Brightness goes from `0` (off) to the controller's maximum (usually `50`). The d
 ### Automatic reinstall after updates
 
 ```bash
-./xone-steamos.sh --install-service
+./xone-xboxled-steamos.sh --install-service
 ```
 
 On every boot, the service checks whether xone is installed for the running kernel:
@@ -84,17 +84,17 @@ Once the service is enabled, you can remove the `deck` password if you prefer (`
 | Survives | Wiped |
 | --- | --- |
 | `~/xone` (source code) | The compiled driver |
-| `~/xone-steamos.sh` | Packages installed with pacman |
+| `~/xone-xboxled-steamos.sh` | Packages installed with pacman |
 | The LED rule in `/etc` | The downloaded firmware |
 | The systemd service in `/etc` | |
 
 ## Uninstall
 
 ```bash
-./xone-steamos.sh --remove-service
+./xone-xboxled-steamos.sh --remove-service
 cd ~/xone && sudo ./uninstall.sh
 sudo rm /etc/udev/rules.d/99-xbox-led.rules
-rm ~/xone-steamos.sh ~/xone-auto.log
+rm ~/xone-xboxled-steamos.sh ~/xone-auto.log
 rm -rf ~/xone
 ```
 

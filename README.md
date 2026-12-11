@@ -4,7 +4,13 @@ Keep the **Xbox Wireless Adapter** (dongle) working on **SteamOS**, even after s
 
 SteamOS does not ship a driver for the Xbox wireless dongle, and every SteamOS update replaces the system image, which wipes any driver you installed by hand. This script installs the [xone](https://github.com/dlundqvist/xone) driver and its firmware in one command, and can reinstall it automatically on boot after each update.
 
-Built and tested on a desktop PC running SteamOS 3.9 (Ryzen 7 5700X, Radeon RX 9070 XT, Linux 7.2) with Microsoft Xbox Wireless Adapter 2nd Generation (model 1790).
+**Built and tested setup:**
+  - Desktop PC running SteamOS 3.9
+  - Ryzen 7 5700X
+  - Radeon RX 9070 XT
+  - Linux 7.2
+  - Microsoft Xbox Wireless Adapter 2nd Generation (model 1790)
+  - December 11 2026
 
 ## Features
 
